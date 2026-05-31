@@ -6,8 +6,8 @@ HappyJourney is a smart travel planning web app that helps users plan trips usin
 
 ## Live Links
 
-- Frontend Live: `PASTE_FRONTEND_LIVE_LINK_HERE`
-- Backend Live: `PASTE_BACKEND_LIVE_LINK_HERE`
+- Frontend Live: [https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app](https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app)
+- Backend Live: [https://happy-journey-gwmp.onrender.com](https://happy-journey-gwmp.onrender.com)
 
 Example deployment targets:
 - Frontend: Vercel, Netlify, Render Static Site
@@ -125,15 +125,33 @@ Create a `.env` file inside `server/`:
 ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
+CLIENT_URL=https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app
 ```
 
-The frontend currently uses:
+Create a `.env` file inside `client/` when running locally or configuring deployment:
+
+```env
+REACT_APP_API_URL=https://happy-journey-gwmp.onrender.com
+```
+
+The frontend API client uses:
 
 ```js
-baseURL: "http://localhost:5000"
+baseURL: process.env.REACT_APP_API_URL || "https://happy-journey-gwmp.onrender.com"
 ```
 
-For deployment, update `client/src/api.js` with your backend live URL.
+### Render Backend Environment Variables
+
+```text
+MONGO_URI=your_mongodb_connection_string
+CLIENT_URL=https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app
+```
+
+### Vercel Frontend Environment Variables
+
+```text
+REACT_APP_API_URL=https://happy-journey-gwmp.onrender.com
+```
 
 ## Main API
 
