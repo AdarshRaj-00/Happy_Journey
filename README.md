@@ -6,7 +6,7 @@ HappyJourney is a smart travel planning web app that helps users plan trips usin
 
 ## Live Links
 
-- Frontend Live: [https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app](https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app)
+- Frontend Live: [https://happy-journey.vercel.app](https://happy-journey.vercel.app)
 - Backend Live: [https://happy-journey-gwmp.onrender.com](https://happy-journey-gwmp.onrender.com)
 
 Example deployment targets:
@@ -125,7 +125,7 @@ Create a `.env` file inside `server/`:
 ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
-CLIENT_URL=https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app
+CLIENT_URL=https://happy-journey.vercel.app
 ```
 
 Create a `.env` file inside `client/` when running locally or configuring deployment:
@@ -144,13 +144,31 @@ baseURL: process.env.REACT_APP_API_URL || "https://happy-journey-gwmp.onrender.c
 
 ```text
 MONGO_URI=your_mongodb_connection_string
-CLIENT_URL=https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app
+CLIENT_URL=https://happy-journey.vercel.app
 ```
 
 ### Vercel Frontend Environment Variables
 
 ```text
 REACT_APP_API_URL=https://happy-journey-gwmp.onrender.com
+```
+
+### Vercel Settings
+
+```text
+Framework Preset: Create React App
+Root Directory: client
+Build Command: npm run build
+Output Directory: build
+Install Command: npm install
+```
+
+### Render Settings
+
+```text
+Root Directory: server
+Build Command: npm install
+Start Command: npm start
 ```
 
 ## Main API

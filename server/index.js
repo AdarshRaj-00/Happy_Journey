@@ -8,13 +8,19 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:3000",
+  "https://happy-journey.vercel.app",
   "https://happy-journey-pfsgriqe5-adarsh-raj-s-projects4.vercel.app",
   ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(",") : [])
 ];
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const isAllowedVercelDomain =
+      origin &&
+      origin.endsWith(".vercel.app") &&
+      origin.includes("happy-journey");
+
+    if (!origin || allowedOrigins.includes(origin) || isAllowedVercelDomain) {
       callback(null, true);
       return;
     }
